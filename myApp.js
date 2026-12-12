@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 
 
-mongoose.connect('mongodb+srv://db_user2:dbtest@cluster0.rdmzr5p.mongodb.net/',
+mongoose.connect(process.env.MONGO_URI,
    { useNewUrlParser: true, userUnifiedTopology: true });
 
 let Person;
