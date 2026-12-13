@@ -15,7 +15,7 @@ const personSchema = new mongoose.Schema({
   age: {
     type: Number,
     min: 0,
-    deafault: null
+    default: null
   },
   favoriteFoods: {
     type: [String],
@@ -26,11 +26,25 @@ const personSchema = new mongoose.Schema({
 
 //let Person;
 
-Person = mongoose.model('Person', personSchema);
+const Person = mongoose.model('Person', personSchema);
+
+//const createAndSavePerson = (done) => {
+// done(null /*, data*/);
+//};
 
 const createAndSavePerson = (done) => {
-  done(null /*, data*/);
+  const person = new Person({
+    name: "John Doe",
+    age: 25,
+    favoriteFoords: ["pizza", "hamburger"]
+  });
+  person.save((err, data) => {
+    if (err) return done(err);
+    done (null, data);
+  });
 };
+
+
 
 const createManyPeople = (arrayOfPeople, done) => {
   done(null /*, data*/);
