@@ -5,7 +5,28 @@ require('dotenv').config();
 mongoose.connect(process.env.MONGO_URI,
    { useNewUrlParser: true, userUnifiedTopology: true });
 
-let Person;
+
+const personSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  age: {
+    type: Number,
+    min: 0,
+    deafault: null
+  },
+  favoriteFoods: {
+    type: [String],
+    default: []
+  }
+
+});
+
+//let Person;
+
+Person = mongoose.model('Person', personSchema);
 
 const createAndSavePerson = (done) => {
   done(null /*, data*/);
