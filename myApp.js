@@ -90,8 +90,15 @@ const findOneByFood = (food, done) => {
   })
 };
 
+//const findPersonById = (personId, done) => {
+//  done(null /*, data*/);
+//};
+
 const findPersonById = (personId, done) => {
-  done(null /*, data*/);
+  Person.findById(personId, (err, data) => {
+    if (err) returndone(err);
+    done (null, data);
+  })
 };
 
 const findEditThenSave = (personId, done) => {
