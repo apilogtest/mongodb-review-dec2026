@@ -1,5 +1,5 @@
-const express = require('express');
-const app = express();
+//const express = require('express');
+//const app = express();
 
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -47,14 +47,14 @@ const createAndSavePerson = (done) => {
   });
 };
 
-
+/*
 app.get('/record-test1', (req, res) =>{
   createAndSavePerson((err, data) => {
     if (err) return res.status(500).send('Error: ' + err.message);
     res.send('Person saved: ' + data.name);
   });
 });
-
+*/
 
 const createManyPeople = (arrayOfPeople, done) => {
   done(null /*, data*/);
@@ -101,12 +101,12 @@ const queryChain = (done) => {
 
   done(null /*, data*/);
 };
-
+/*
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-
+*/
 /** **Well Done !!**
 /* You completed these challenges, let's go celebrate !
  */
