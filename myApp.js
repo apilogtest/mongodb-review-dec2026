@@ -1,3 +1,6 @@
+const express = require('express');
+const app = express;
+
 const mongoose = require('mongoose');
 require('dotenv').config();
 
@@ -98,6 +101,11 @@ const queryChain = (done) => {
 
   done(null /*, data*/);
 };
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 
 /** **Well Done !!**
 /* You completed these challenges, let's go celebrate !
