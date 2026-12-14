@@ -1,10 +1,10 @@
 const mongoose = require('mongoose');
 require('dotenv').config();
 
-
 mongoose.connect(process.env.MONGO_URI,
-   { useNewUrlParser: true, userUnifiedTopology: true });
+   { useNewUrlParser: true, useUnifiedTopology: true });
 
+console.log(process.version);
 
 const personSchema = new mongoose.Schema({
   name: {
@@ -36,7 +36,7 @@ const createAndSavePerson = (done) => {
   const person = new Person({
     name: "John Doe",
     age: 25,
-    favoriteFoords: ["pizza", "hamburger"]
+    favoriteFoods: ["pizza", "hamburger"]
   });
   person.save((err, data) => {
     if (err) return done(err);
@@ -45,10 +45,19 @@ const createAndSavePerson = (done) => {
 };
 
 
+app.get('/record-test1', (req, res) =>{
+  createAndSavePerson((err, data) => {
+    if (err) return res.status(500).send('Error: ' + err.message);
+    res.send('Person saved: ' + data.name);
+  });
+});
+
 
 const createManyPeople = (arrayOfPeople, done) => {
   done(null /*, data*/);
 };
+
+
 
 const findPeopleByName = (personName, done) => {
   done(null /*, data*/);
