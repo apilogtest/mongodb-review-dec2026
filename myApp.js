@@ -136,9 +136,15 @@ const findAndUpdate = (personName, done) => {
   });
 };
 
+//const removeById = (personId, done) => {
+// done(null /*, data*/);
+//};
 
 const removeById = (personId, done) => {
-  done(null /*, data*/);
+  Person.findByIdAndDelete(personId, (err, data) => {
+    if (err) return done(err);
+    done (null, data);
+  });
 };
 
 const removeManyPeople = (done) => {
