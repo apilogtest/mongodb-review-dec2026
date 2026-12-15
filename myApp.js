@@ -147,10 +147,18 @@ const removeById = (personId, done) => {
   });
 };
 
+//const removeManyPeople = (done) => {
+//  const nameToRemove = "Mary";
+  
+//  done(null /*, data*/);
+//};
+
 const removeManyPeople = (done) => {
   const nameToRemove = "Mary";
-
-  done(null /*, data*/);
+  Person.deleteMany({ name: nameToRemove }, (err, data) => {
+    if (err) retunr done(err);
+    done (null, data);
+  });
 };
 
 const queryChain = (done) => {
