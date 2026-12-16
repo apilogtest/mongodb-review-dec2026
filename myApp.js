@@ -161,11 +161,22 @@ const removeManyPeople = (done) => {
   });
 };
 
-const queryChain = (done) => {
-  const foodToSearch = "burrito";
+//const queryChain = (done) => {
+//  const foodToSearch = "burrito";
 
-  done(null /*, data*/);
+//  done(null /*, data*/);
+//};
+
+const  queryChain = (done) => {
+  const foodToSearch = "burrito";
+  Person.find({ favoriteFoods: foodToSearch })
+  .sort({ name: 1 }).limit(2).select({ age: 0 })
+  .exec((err, data) => {
+    if (err) return done(err);
+    done (null, data);
+  });
 };
+
 /*
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
